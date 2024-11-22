@@ -18,8 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     try {
       const encodedUrl = encodeURIComponent(imageUrl);
-      const response = await fetch(/API/search-results?url=${encodedUrl}`);
-
+      const response = await fetch(`/api/search-results?url=${encodedUrl}`);
 
       if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
@@ -43,9 +42,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function filterAndSortShoppingOptions(results) {
     // Filter results to include only those with shopping-related attributes
-    const shoppingOptions = results.filter(result => result.price && result.price.extracted_value);
+    const shoppingOptions = results.filter(result => result.price && result.source);
 
-    // Sort shopping options by price (assuming `price.extracted_value` is numeric)
+    // Sort shopping options by price (assuming `price` is numeric)
     shoppingOptions.sort((a, b) => parseFloat(a.price.extracted_value) - parseFloat(b.price.extracted_value));
 
     return shoppingOptions;
@@ -72,24 +71,21 @@ document.addEventListener("DOMContentLoaded", function () {
       title.textContent = result.title;
 
       const price = document.createElement('p');
-      const currencySymbol = result.price?.currency || '$'; // Default to $ if no currency provided
-      const formattedPrice = result.price?.extracted_value?.toFixed(2) || 'N/A'; // Format price or show N/A
-      price.textContent = `Price: ${currencySymbol}${formattedPrice}`;
+      price.textContent = `Price: ${result.price.extracted_value} ${result.price.currency}`;
 
       const source = document.createElement('p');
-      source.textContent = result.source || 'Unknown Source';
+      source.textContent = result.source;
 
-      const link = document.createElement('a');
-      link.href = result.link;
-      link.textContent = 'View Item';
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+      const type = document.createElement('p');
+      type.style.fontSize = '12px';
+      type.style.color = '#888';
+      type.textContent = result.source.includes("dhGate") || result.source.includes("aliexpress") || result.source.includes("Alibaba") ? 'Wholesale' : 'Shopping';
 
       item.appendChild(img);
       item.appendChild(title);
       item.appendChild(price);
       item.appendChild(source);
-      item.appendChild(link);
+      item.appendChild(type);
       container.appendChild(item);
     });
   }
@@ -99,7 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const message = document.createElement('p');
     message.className = 'dropshipping-status';
 
-    if (resultCount > 10) {
+    if (resultCount > 5) {
       message.textContent = "Dropshipped likely";
       message.style.color = "red";
     } else {
@@ -116,4 +112,3 @@ document.addEventListener("DOMContentLoaded", function () {
     container.prepend(message); // Add the status message above the results
   }
 });
-
