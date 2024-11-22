@@ -18,7 +18,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     try {
       const encodedUrl = encodeURIComponent(imageUrl);
-      const response = await fetch(`/search-results?url=${encodedUrl}`);
+      const response = await fetch(/API/search-results?url=${encodedUrl}`);
+
 
       if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
