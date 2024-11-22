@@ -1,0 +1,19 @@
+{
+  "name": "copycat",
+  "version": "1.0.0",
+  "description": "A project to detect and block dropshipping products",
+  "main": "index.js",
+  "scripts": {
+    "start": "node api/search-results.js"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "serpapi": "^1.0.0"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": "14.x"
+  },
+  "author": "",
+  "license": "ISC"
+}
