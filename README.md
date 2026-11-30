@@ -15,5 +15,5 @@ EXAMPLE: "Princess Poly" Sweater
 Provides many possible "copy cats" per search, some may be falsely flagged but many accurate results nonetheless.
 
 
-[video demo](https://youtu.be/4vRvLhMBzvs)
+[video demo](**https://youtu.be/4vRvLhMBzvs**)
 
