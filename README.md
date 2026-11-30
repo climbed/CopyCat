@@ -13,3 +13,7 @@ EXAMPLE: "Princess Poly" Sweater
 <img width="1627" height="789" alt="image" src="https://github.com/user-attachments/assets/b7641d99-a12d-4462-a4c8-258233a729c8" />
 
 Provides many possible "copy cats" per search, some may be falsely flagged but many accurate results nonetheless.
+
+
+[video demo](https://youtu.be/4vRvLhMBzvs)
+
